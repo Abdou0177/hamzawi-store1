@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="HAMZAWI STORE — تصفح المنتجات واكتشف التفاصيل واطلب بسهولة.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#10131b">
+<title>HAMZAWI STORE</title>
+<style>
+:root{--bg:#0e1118;--panel:#171c27;--panel2:#202737;--text:#f4f6fb;--muted:#a8b1c2;--accent:#35d07f;--line:#2b3445;--danger:#ff6875}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.6}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;background:var(--accent);color:#07130c;font-weight:700}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.danger{background:#4b2029;color:#ffdce0}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:10;background:#10131bee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0}.brand{font-weight:900;font-size:21px;letter-spacing:.5px}.brand span{color:var(--accent)}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.small{padding:8px 11px;font-size:13px}
+.hero{padding:44px 0 30px;display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center}
+.heroBox{background:linear-gradient(135deg,#1b2930,#182033 65%,#1a3a2d);border:1px solid #2d4c40;border-radius:24px;padding:32px;min-height:230px}
+.hero h1{font-size:clamp(28px,4vw,46px);line-height:1.2;margin:0 0 12px}.hero p{color:#c2ccda;max-width:650px}
+.heroVisual{min-height:230px;border-radius:24px;background:radial-gradient(circle at 50% 40%,#315d4b,#1a2330 62%,#151a25);display:grid;place-items:center;font-size:78px;border:1px solid var(--line)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 0;flex-wrap:wrap}.toolbar h2{margin:0}.search{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--text);min-width:220px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:18px 0 46px}.product{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}.product:hover{transform:translateY(-3px);border-color:#527b68}
+.productImg{height:170px;background:linear-gradient(135deg,#222d3d,#18251f);display:grid;place-items:center;font-size:58px;overflow:hidden}.productImg img{width:100%;height:100%;object-fit:cover}
+.productInfo{padding:14px}.productInfo h3{margin:0 0 5px;font-size:17px}.muted{color:var(--muted);font-size:13px}.detailHeading{margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}.detailEyebrow{font-size:12px;letter-spacing:.08em;color:var(--muted);margin-bottom:5px}.detailHeading h1{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.3}.productMeta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}.metaItem{display:flex;align-items:center;gap:11px;min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#202737,#191f2b);color:var(--text)}.metaIcon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:#2a3444;color:#d5dce7;font-size:19px}.metaText{display:grid;gap:2px;min-width:0}.metaText small{font-size:11px;color:var(--muted)}.metaText strong{font-size:14px;font-weight:700;overflow-wrap:anywhere;color:var(--text)}.cardState{display:inline-flex;align-items:center;width:max-content;max-width:100%;margin-top:5px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:#202737;color:var(--muted);font-size:11px}.productBtns button:disabled,button:disabled{cursor:not-allowed;opacity:.42;filter:grayscale(.35)}.price{font-weight:900;color:var(--accent);font-size:19px;margin:9px 0}
+.productBtns{display:flex;gap:8px}.productBtns button{flex:1;padding:9px 8px;font-size:13px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
+.view{display:none;padding:26px 0 50px}.view.active{display:block}.back{margin-bottom:16px}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:26px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.detailImage{min-height:330px;border-radius:16px;background:linear-gradient(135deg,#263244,#1b3028);display:grid;place-items:center;font-size:100px;overflow:hidden}
+.detailImage img{width:100%;height:100%;object-fit:cover}.detail h1{margin:0 0 8px}.desc{white-space:pre-wrap;color:#d1d7e1}
+.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:13px;color:var(--muted)}.field input,.field textarea,.field select{width:100%;padding:11px 12px;background:#101520;border:1px solid var(--line);border-radius:10px;color:var(--text)}
+.qty{display:flex;align-items:center;gap:10px;margin:14px 0}.qty button{padding:6px 12px}.qty span{min-width:20px;text-align:center}
+.cartRow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cartProductRow{gap:12px}.cartProductLink{display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:right;background:transparent;color:var(--text);padding:0;border-radius:10px}
+.cartProductLink:hover .cartProductText b{color:var(--accent)}.cartProductThumb{width:68px;height:68px;flex:0 0 68px;border-radius:12px;overflow:hidden;background:var(--panel2);display:grid;place-items:center;font-size:27px}
+.cartProductThumb img{width:100%;height:100%;object-fit:cover}.cartProductText{display:grid;gap:3px;min-width:0}.cartProductText b{overflow-wrap:anywhere}
+.cartRowActions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+@media(max-width:520px){.cartProductRow{align-items:center}.cartProductThumb{width:56px;height:56px;flex-basis:56px}.cartRowActions{flex-direction:column;align-items:flex-end;gap:5px}.cartProductText .muted{font-size:11px}}
+
+.accountTabs{margin:14px 0}.accountTabs button.active{background:var(--accent);color:#07130c;border-color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
+.adminGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.adminProduct{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.adminProduct:last-child{border-bottom:0}.adminThumb{width:64px;height:64px;flex:0 0 64px;border-radius:10px;overflow:hidden;background:var(--panel2);display:grid;place-items:center;font-size:25px}
+.adminThumb img{width:100%;height:100%;object-fit:cover}.adminProductInfo{flex:1;min-width:0}.adminProductInfo b{display:block;overflow-wrap:anywhere}
+.adminActions{display:flex;gap:7px;flex-wrap:wrap}.galleryMain{height:330px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#263244,#1b3028);display:grid;place-items:center;font-size:90px}
+.galleryMain img{width:100%;height:100%;object-fit:contain}.galleryThumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.galleryThumb{width:66px;height:66px;padding:3px;background:var(--panel2);border:2px solid transparent;border-radius:10px;overflow:hidden}
+.galleryThumb.active{border-color:var(--accent)}.galleryThumb img{width:100%;height:100%;object-fit:cover}
+.orderTabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.orderTabs button.active{background:var(--accent);color:#07130c;border-color:var(--accent)}
+.orderTabCount{opacity:.8;font-size:12px;margin-inline-start:4px}.editorActions{display:flex;gap:8px;flex-wrap:wrap}
+.hidden{display:none!important}.notice{background:#183326;border:1px solid #2f6848;color:#bff5d1;padding:12px;border-radius:12px;margin:12px 0}
+.orderStatus{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:800;border:1px solid transparent}.orderStatus::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}.orderStatus.completed{color:#72e6a0;background:#123b27;border-color:#236b43}.orderStatus.cancelled{color:#ff8992;background:#481e27;border-color:#87323d}.orderStatus.pending,.orderStatus.preparing,.orderStatus.out_for_delivery{color:#ffc36b;background:#493316;border-color:#80551f}
+.empty{padding:35px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:16px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.heroVisual{min-height:140px}.detail{grid-template-columns:1fr}.detailImage{min-height:250px}}@media(max-width:520px){.productMeta{grid-template-columns:1fr}.metaItem{padding:11px 12px}.detail{padding:14px;gap:18px}}
+@media(max-width:520px){.adminProduct{align-items:flex-start;flex-wrap:wrap}.adminActions{width:100%}.galleryMain{height:250px}.grid{grid-template-columns:1fr 1fr;gap:9px}.productImg{height:125px}.productInfo{padding:10px}.productInfo h3{font-size:14px}.productBtns{flex-direction:column}.brand{font-size:17px}.top{align-items:flex-start}.search{min-width:100%}.adminGrid{grid-template-columns:1fr}}
+
+.customerDbHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 14px}
+.customerDbCount{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-weight:700;white-space:nowrap}
+.customerSearch{max-width:320px;flex:1;min-width:190px}
+.customerTableWrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:13px}
+.customerTable{width:100%;border-collapse:collapse;min-width:620px}
+.customerTable th,.customerTable td{padding:12px 13px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+.customerTable th{background:var(--panel2);font-size:13px;white-space:nowrap}
+.customerTable tbody tr:last-child td{border-bottom:0}
+.customerTable tbody tr:hover{background:var(--panel2)}
+.customerName{font-weight:700}
+.customerPhone{direction:ltr;display:inline-block}
+.customerAddress{max-width:250px;white-space:normal;overflow-wrap:anywhere}
+.customerEmpty{padding:18px;text-align:center;color:var(--muted);background:var(--panel2);border-radius:12px}
+@media(max-width:650px){.customerDbHead{align-items:stretch}.customerSearch{max-width:none;width:100%}.customerDbCount{width:100%;text-align:center}}
+
+
+.adminDashboardTabs{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 18px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:15px}
+.adminTab{flex:1;min-width:145px;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px 15px;font-weight:700}
+.adminTab.active{background:var(--accent);color:#07130c;border-color:var(--accent)}
+.adminProductsLayout{display:grid;grid-template-columns:minmax(280px,0.9fr) minmax(320px,1.1fr);gap:14px;align-items:start}
+.adminTabPanel{min-width:0}
+.customerOrderDetails{margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--panel2)}
+.customerOrderDetails summary{cursor:pointer;font-weight:700}
+.customerOrderItem{padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+.customerOrderItem:first-of-type{margin-top:8px}
+.customerOrderMeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:5px}
+@media(max-width:760px){.adminProductsLayout{grid-template-columns:1fr}.adminTab{min-width:calc(50% - 8px)}}
+
+
+/* ==========================================================
+   HAMZAWI STORE — responsive refinement (mobile / tablet / desktop)
+   Keeps the existing store behavior and visual identity intact.
+   ========================================================== */
+:root {
+  color-scheme: dark;
+  --page-gutter: clamp(12px, 3vw, 24px);
+  --content-width: 1240px;
+}
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  min-width: 320px;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+img, svg, video, canvas { max-width: 100%; }
+button, input, textarea, select { max-width: 100%; }
+button, a, input, textarea, select { touch-action: manipulation; }
+button { min-height: 42px; }
+button:focus-visible, a:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 72%, white);
+  outline-offset: 2px;
+}
+.wrap { width: min(100%, var(--content-width)); padding-inline: var(--page-gutter); }
+main.wrap { min-height: 55vh; }
+header { padding-top: env(safe-area-inset-top, 0px); }
+.top { min-width: 0; }
+.brand { flex: 0 0 auto; white-space: nowrap; }
+.actions { min-width: 0; }
+.actions > * { min-width: 0; }
+.search { min-width: min(220px, 100%); }
+.grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.product, .panel, .detail, .heroBox, .heroVisual { min-width: 0; }
+.productInfo h3, .muted, .desc, .customerAddress { overflow-wrap: anywhere; }
+.productBtns > button, .editorActions > button { min-width: 0; }
+.field input, .field textarea, .field select,
+.search, .customerSearch { min-height: 44px; }
+.field textarea { resize: vertical; }
+.panel { min-width: 0; }
+.adminGrid > *, .adminProductsLayout > *, .detail > * { min-width: 0; }
+.customerTableWrap { max-width: 100%; overscroll-behavior-inline: contain; }
+.customerTable { min-width: 650px; }
+.galleryMain, .detailImage { width: 100%; }
+.galleryMain img, .detailImage img, .productImg img { display: block; }
+
+@media (min-width: 1200px) {
+  .hero { gap: 28px; padding-top: 50px; }
+  .heroBox { padding: clamp(28px, 3vw, 42px); }
+  .grid { gap: 18px; }
+}
+
+@media (max-width: 1000px) {
+  .top { align-items: flex-start; }
+  .actions { justify-content: flex-start; }
+  .adminProductsLayout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+  html { scroll-padding-top: 150px; }
+  .wrap { padding-inline: 16px; }
+  .top { flex-direction: column; align-items: stretch; gap: 10px; padding-block: 11px; }
+  .brand { font-size: 20px; }
+  .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .actions .search, .actions select { width: 100%; min-width: 0; }
+  .actions button { width: 100%; padding-inline: 10px; white-space: normal; line-height: 1.35; }
+  .hero { padding: 24px 0 20px; gap: 14px; }
+  .heroBox { padding: clamp(18px, 4vw, 28px); min-height: 0; }
+  .heroVisual { min-height: 118px; font-size: 56px; }
+  .toolbar { align-items: stretch; }
+  .toolbar h2 { width: 100%; }
+  .toolbar .search { width: 100%; min-width: 0; }
+  .view { padding-top: 18px; }
+  .detail { gap: 18px; }
+  .detailImage { min-height: 230px; }
+  .galleryMain { height: clamp(210px, 58vw, 300px); }
+  .adminGrid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .adminProductsLayout { grid-template-columns: minmax(0, 1fr); }
+  .adminDashboardTabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .adminTab { min-width: 0; padding: 11px 8px; }
+  .adminTab:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .panel { padding: 15px; }
+  .customerDbHead { align-items: stretch; }
+  .customerSearch { max-width: none; width: 100%; min-width: 0; }
+  .customerDbCount { width: 100%; text-align: center; }
+  .cartRow { align-items: flex-start; }
+  .cartRowActions { flex-direction: row; align-items: center; }
+}
+
+@media (max-width: 520px) {
+  .wrap { padding-inline: 12px; }
+  .actions { grid-template-columns: minmax(0, 1fr); }
+  .actions > * { width: 100%; }
+  .brand { font-size: 18px; }
+  .hero { padding-top: 16px; }
+  .hero h1 { font-size: clamp(25px, 7vw, 34px); }
+  .hero p { font-size: 14px; }
+  .heroVisual { min-height: 96px; font-size: 46px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 30px; }
+  .product { border-radius: 14px; }
+  .productImg { height: clamp(112px, 34vw, 158px); font-size: 46px; }
+  .productInfo { padding: 10px; }
+  .productInfo h3 { font-size: 14px; line-height: 1.4; }
+  .price { font-size: 17px; }
+  .productBtns { flex-direction: column; gap: 6px; }
+  .productBtns button { width: 100%; min-height: 40px; padding: 8px 7px; }
+  .view { padding-top: 14px; padding-bottom: 32px; }
+  .back { margin-bottom: 12px; }
+  .detail { padding: 12px; gap: 14px; border-radius: 16px; }
+  .detailImage { min-height: 190px; }
+  .galleryMain { height: 220px; font-size: 68px; }
+  .galleryThumb { width: 58px; height: 58px; }
+  .productMeta { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .metaItem { padding: 10px; }
+  .qty { flex-wrap: wrap; }
+  .qty button { min-width: 42px; min-height: 42px; }
+  .cartRow { flex-direction: column; gap: 10px; }
+  .cartProductRow { align-items: stretch; }
+  .cartProductLink { width: 100%; }
+  .cartRowActions { width: 100%; justify-content: space-between; }
+  .cartProductThumb { width: 56px; height: 56px; flex-basis: 56px; }
+  .panel { padding: 12px; border-radius: 14px; }
+  .adminDashboardTabs { grid-template-columns: minmax(0, 1fr); padding: 7px; }
+  .adminTab:last-child:nth-child(odd) { grid-column: auto; }
+  .adminProduct { align-items: flex-start; flex-wrap: wrap; }
+  .adminActions { width: 100%; }
+  .adminActions button { flex: 1 1 auto; }
+  .editorActions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .editorActions button { width: 100%; }
+  .orderTabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .orderTabs button { min-width: 0; white-space: normal; }
+  .customerTable { min-width: 620px; }
+  .notice { font-size: 13px; }
+  footer { padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+  input, textarea, select { font-size: 16px !important; }
+}
+
+@media (max-width: 380px) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .productImg { height: 190px; }
+  .productBtns { flex-direction: row; }
+  .productBtns button { flex: 1; }
+  .actions { gap: 7px; }
+  .detailHeading h1 { font-size: 23px; }
+}
+
+@media (hover: none) {
+  .product:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+
+/* ==========================================================
+   Theme selection: deep black / clean white
+   The selected theme is saved locally and restored on return.
+   ========================================================== */
+.themeControl{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;white-space:nowrap}
+.themeControl select{min-width:86px!important;width:auto!important}
+html[data-theme="light"]{color-scheme:light;--bg:#f5f7fb;--panel:#ffffff;--panel2:#edf1f7;--text:#172033;--muted:#657187;--line:#d9e0eb;--accent:#159b58;--danger:#c93648}
+html[data-theme="light"] body{background:var(--bg);color:var(--text)}
+html[data-theme="light"] header{background:rgba(255,255,255,.94);border-bottom-color:var(--line)}
+html[data-theme="light"] button.secondary{background:#edf1f7;color:#202b3e;border-color:#d6deea}
+html[data-theme="light"] button.danger{background:#ffe8eb;color:#9f2334;border:1px solid #f2c4cb}
+html[data-theme="light"] .heroBox{background:linear-gradient(135deg,#e7f5ed,#eef2fb 65%,#e2f4e9);border-color:#c9e5d4}
+html[data-theme="light"] .heroBox p{color:#4d5c70}
+html[data-theme="light"] .heroVisual{background:radial-gradient(circle at 50% 40%,#d7eee1,#e8edf5 62%,#f2f4f8);border-color:var(--line)}
+html[data-theme="light"] .productImg{background:linear-gradient(135deg,#edf1f7,#e4eee8)}
+html[data-theme="light"] .product:hover{border-color:#82c5a1}
+html[data-theme="light"] .detailImage,html[data-theme="light"] .galleryMain{background:linear-gradient(135deg,#e8edf5,#e1eee7)}
+html[data-theme="light"] .metaItem{background:linear-gradient(145deg,#f2f5fa,#ffffff);color:var(--text);border-color:var(--line)}
+html[data-theme="light"] .metaIcon{background:#e6ebf3;color:#45536a}
+html[data-theme="light"] .metaText strong{color:var(--text)}
+html[data-theme="light"] .cardState{background:#f0f3f8;color:#59667b;border-color:#dce3ed}
+html[data-theme="light"] .field input,html[data-theme="light"] .field textarea,html[data-theme="light"] .field select{background:#fff;color:#172033;border-color:#cfd8e5}
+html[data-theme="light"] .search{background:#fff;color:#172033;border-color:#cfd8e5}
+html[data-theme="light"] .desc{color:#46546a}
+html[data-theme="light"] .customerDbCount,html[data-theme="light"] .customerTable th,html[data-theme="light"] .customerOrderDetails{background:#edf1f7;color:#26334a}
+html[data-theme="light"] .customerTable tbody tr:hover{background:#f3f6fa}
+html[data-theme="light"] .galleryThumb{background:#edf1f7}
+html[data-theme="light"] .notice{background:#e7f6ed;border-color:#b8e3c8;color:#17643b}
+html[data-theme="light"] .orderStatus.completed{color:#176b3d;background:#e3f6eb;border-color:#b6e4c8}
+html[data-theme="light"] .orderStatus.cancelled{color:#a52b3b;background:#ffeaed;border-color:#f1c2ca}
+html[data-theme="light"] .orderStatus.pending,html[data-theme="light"] .orderStatus.preparing,html[data-theme="light"] .orderStatus.out_for_delivery{color:#87510c;background:#fff3dc;border-color:#efd5a5}
+html[data-theme="light"] .empty,html[data-theme="light"] .customerEmpty{background:#fff;color:var(--muted);border-color:var(--line)}
+html[data-theme="light"] .adminDashboardTabs{background:#fff;border-color:var(--line)}
+html[data-theme="light"] .adminTab{color:var(--text);border-color:var(--line)}
+html[data-theme="light"] .adminTab.active,html[data-theme="light"] .accountTabs button.active,html[data-theme="light"] .orderTabs button.active{color:#fff}
+html[data-theme="light"] footer{border-color:var(--line)}
+@media(max-width:760px){.themeControl{justify-content:space-between;width:100%;grid-column:1/-1}.themeControl select{width:100%!important}}
+
+</style></head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="#" onclick="home();return false">HAMZAWI <span>STORE</span></a>
+<div class="actions">
+<select id="lang" class="search small" data-aria="langSelect" aria-label="Language" onchange="setLang(this.value)"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select>
+<label class="themeControl" data-aria="themeSelectLabel" aria-label="Theme"><span class="themeLabel" data-i="themeLabel">المظهر</span><select id="themeSelect" class="search small" aria-label="Theme color" onchange="setTheme(this.value)"><option value="dark" data-i="themeDark">أسود</option><option value="light" data-i="themeLight">أبيض</option></select></label>
+<button class="secondary small" onclick="showCart()"><span data-i="cart">السلة</span> 🛒 <b id="cartCount">0</b></button>
+<button class="secondary small" onclick="showAuth()" id="authButton" data-i="auth">تسجيل الدخول / إنشاء حساب</button>
+<button class="secondary small" onclick="showAdmin()" data-i="admin">الإدارة</button>
+</div></div></header>
+<main class="wrap">
+<section id="homeView" class="view active">
+<div class="hero"><div class="heroBox"><div class="muted" data-i="welcome">مرحباً بك في متجرنا</div><h1 data-i="headline">اكتشف منتجاتك المفضلة واطلبها بسهولة</h1><p data-i="subhead">تصفح المنتجات، اقرأ التفاصيل، أضف إلى السلة وأكد طلبك مع الدفع عند الاستلام.</p><button onclick="document.getElementById('productsTitle').scrollIntoView({behavior:'smooth'})" data-i="browse">تصفح المنتجات</button></div><div class="heroVisual">🛍️ 🎮</div></div>
+<div class="toolbar"><h2 id="productsTitle" data-i="products">المنتجات</h2><input class="search" id="search" data-ph="search" placeholder="ابحث عن منتج..." oninput="renderProducts()"></div>
+<div id="productGrid" class="grid"></div>
+</section>
+<section id="detailView" class="view"><button class="secondary back" onclick="backOnce()" data-i="back">← رجوع</button><div id="detailContent"></div></section>
+<section id="cartView" class="view"><button class="secondary back" onclick="backOnce()" data-i="back">← رجوع</button><h2 data-i="cartTitle">سلة المشتريات</h2><div id="cartItems"></div><div id="cartSummary"></div></section>
+<section id="checkoutView" class="view"><button class="secondary back" onclick="backOnce()" data-i="back">← رجوع</button><h2 data-i="checkout">إتمام الطلب</h2><div class="panel"><div class="notice" data-i="cod">الدفع نقداً عند استلام الطلب.</div><form id="checkoutForm" onsubmit="submitOrder(event)">
+<div class="adminGrid"><div class="field"><label data-i="name">الاسم الكامل</label><input required id="buyerName"></div><div class="field"><label data-i="phone">رقم الهاتف</label><input required id="buyerPhone" type="tel"></div></div>
+<div class="adminGrid">
+<div class="field"><label data-i="governorate">الولاية</label><select id="buyerGovernorate" required onchange="updateCities('buyerGovernorate','buyerCity');renderCheckout()"></select></div>
+<div class="field"><label data-i="city">المدينة / المعتمدية</label><select id="buyerCity" required><option value="">اختر المدينة</option></select></div>
+</div>
+<div class="field"><label data-i="address">العنوان بالتفصيل</label><textarea required id="buyerAddress" rows="3" data-ph="addressPlaceholder" placeholder="اسم الشارع، رقم المنزل، الحي، أقرب علامة مميزة..."></textarea></div>
+
+<div class="field"><label data-i="notes">ملاحظات (اختياري)</label><textarea id="buyerNotes" rows="2"></textarea></div>
+<div id="checkoutTotal" class="price"></div><button type="submit" data-i="confirm">تأكيد الطلب</button>
+</form></div></section>
+<section id="authView" class="view">
+<button class="secondary back" onclick="backFromAuth()" data-i="back">← رجوع</button>
+<h2 id="authTitle" data-i="login">تسجيل الدخول</h2>
+<div class="panel">
+<div id="authChoice">
+<p data-i="authPrompt">اختر طريقة المتابعة:</p>
+<div class="editorActions">
+<button type="button" onclick="setAuthMode('login')" data-i="login">تسجيل الدخول</button>
+<button type="button" class="secondary" onclick="setAuthMode('register')" data-i="register">إنشاء حساب جديد</button>
+</div>
+</div>
+<form id="authForm" class="hidden" onsubmit="submitAuth(event)">
+<div class="field" id="loginPhoneField"><label data-i="phoneLabel">رقم الهاتف</label><input id="authPhoneLogin" type="tel" required autocomplete="tel" inputmode="tel"></div>
+<div class="field"><label data-i="password">كلمة المرور</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password"></div>
+<div id="registerFields" class="hidden">
+<div class="adminGrid"><div class="field"><label data-i="fullName">الاسم الكامل</label><input id="authName" autocomplete="name"></div><div class="field"><label data-i="phoneLabel">رقم الهاتف</label><input id="authPhoneRegister" type="tel" autocomplete="tel"></div></div>
+<div class="adminGrid"><div class="field"><label data-i="governorate">الولاية</label><select id="authGovernorate" onchange="updateCities('authGovernorate','authCity')"></select></div><div class="field"><label data-i="city">المدينة / المعتمدية</label><select id="authCity" onchange="syncProfileAddress()"><option value="">اختر المدينة</option></select></div></div>
+<div class="field"><label data-i="detailAddress">العنوان بالتفصيل</label><textarea id="authAddress" rows="2"></textarea></div>
+</div>
+<button type="submit" id="authSubmit">دخول</button>
+</form>
+<p id="authSwitchText">ليس لديك حساب؟ <a href="#" onclick="setAuthMode('register');return false" style="color:var(--accent)">إنشاء حساب جديد</a></p>
+</div>
+</section>
+<section id="accountView" class="view">
+<button class="secondary back" onclick="home()" data-i="backToStore">← العودة للمتجر</button>
+<h2 data-i="account">حسابي</h2><div class="panel">
+<p id="accountPhone" class="muted"></p>
+<div class="actions accountTabs"><button type="button" class="secondary" id="ordersTabBtn" onclick="switchAccountTab('orders')" data-i="ordersTab">الطلبات</button><button type="button" class="secondary" id="addressTabBtn" onclick="switchAccountTab('address')" data-i="addressTab">عنواني</button></div>
+<div id="accountOrdersPanel" class="accountTabPanel"><div class="panel"><h3 data-i="ordersTab">الطلبات</h3><div id="completedOrders"></div></div></div>
+<div id="accountAddressPanel" class="accountTabPanel hidden"><form id="accountForm" onsubmit="saveAccount(event)">
+<div class="adminGrid"><div class="field"><label data-i="fullName">الاسم الكامل</label><input id="profileName" required></div><div class="field"><label data-i="phoneLabel">رقم الهاتف</label><input id="profilePhone" required type="tel"></div></div>
+<div class="adminGrid"><div class="field"><label data-i="governorate">الولاية</label><select id="profileGovernorate" required onchange="updateCities('profileGovernorate','profileCity')"></select></div><div class="field"><label data-i="city">المدينة / المعتمدية</label><select id="profileCity" required onchange="syncProfileAddress()"><option value="">اختر المدينة</option></select></div></div>
+<div class="field"><label data-i="detailAddress">العنوان بالتفصيل</label><textarea id="profileAddress" rows="3" required></textarea></div>
+<button type="submit" data-i="saveAccount">حفظ بياناتي وعنواني</button>
+<button type="button" class="danger" onclick="logout()" data-i="logout">تسجيل الخروج</button>
+</form></div></div>
+</section>
+<section id="adminView" class="view"><button class="secondary back" onclick="home()" data-i="back">← العودة للمتجر</button><h2 data-i="adminTitle">لوحة إدارة المتجر</h2><div class="notice" data-i="adminNote">هذه نسخة تجريبية: المنتجات والطلبات محفوظة على هذا المتصفح فقط. يلزم ربط قاعدة بيانات وخادم لتشغيل متجر عام بأمان.</div>
+<div id="adminLogin" class="panel"><p data-i="demoPin">رمز الدخول التجريبي: 1234</p><div class="field"><label data-i="pin">رمز الإدارة</label><input id="adminPin" type="password"></div><button onclick="loginAdmin()" data-i="login">دخول</button></div>
+<div id="adminPanel" class="hidden">
+<div class="adminDashboardTabs" role="tablist">
+<button type="button" class="adminTab active" onclick="showAdminTab('products',this)" data-i="adminProductsTab">إدارة المنتجات</button>
+<button type="button" class="adminTab" onclick="showAdminTab('customers',this)" data-i="adminCustomersTab">العملاء وطلباتهم</button>
+<button type="button" class="adminTab" onclick="showAdminTab('orders',this)" data-i="adminOrdersTab">إدارة الطلبات</button>
+</div>
+<section id="adminProductsTab" class="adminTabPanel">
+<div class="adminProductsLayout">
+<div class="panel"><h3 id="productFormTitle" data-i="addProduct">إضافة منتج</h3><form id="productForm" onsubmit="saveProduct(event)">
+<input type="hidden" id="pId">
+<div class="adminGrid"><div class="field"><label data-i="productName">اسم المنتج / Product name</label><input id="pName" required></div><div class="field"><label data-i="priceLabel">السعر (د.ت)</label><input id="pPrice" type="number" min="0" step=".001" required></div></div>
+<div class="adminGrid"><div class="field"><label data-i="reference">Référence</label><input id="pReference" data-ph="referencePlaceholder" placeholder="Référence du produit"></div><div class="field"><label data-i="state">État</label><select id="pState"><option value="available" data-i="available">متوفر</option><option value="unavailable" data-i="unavailable">غير متوفر</option></select></div></div>
+<div class="field"><label data-i="imageUrls">روابط صور المنتج (ضع كل رابط في سطر مستقل)</label><textarea id="pImages" rows="4" data-ph="imagePlaceholder" placeholder="https://image-1.jpg&#10;https://image-2.jpg"></textarea><small class="muted" data-i="imageUrlsHint">يمكنك إضافة عدة صور، وتعديلها أو حذفها من هذه الخانة.</small></div>
+<div class="field"><label data-i="descLabel">وصف المنتج</label><textarea id="pDesc" rows="3"></textarea></div>
+<div class="editorActions"><button type="submit" id="productSaveButton" data-i="saveProduct">حفظ المنتج</button><button type="button" class="secondary hidden" id="cancelProductEdit" onclick="resetProductForm()" data-i="cancelEdit">إلغاء التعديل</button></div>
+</form></div>
+<div class="panel"><h3 data-i="manageProducts">قائمة المنتجات</h3><div id="adminProducts"></div></div>
+</div>
+</section>
+<section id="adminCustomersTab" class="adminTabPanel hidden">
+<div class="panel"><h3 data-i="customerDatabase">قاعدة بيانات العملاء المسجلين وطلباتهم</h3><p class="muted" data-i="customerHelp">اختر العميل لعرض طلباته السابقة وتفاصيل كل طلب.</p><div class="customerDbHead"><div id="customerDbCount" class="customerDbCount">عدد العملاء: 0</div><input id="customerSearch" class="customerSearch" type="search" data-ph="customerSearch" placeholder="ابحث بالاسم أو رقم الهاتف أو الولاية..." oninput="renderAdminCustomers(this.value)"></div><div id="adminCustomers"></div></div>
+</section>
+<section id="adminOrdersTab" class="adminTabPanel hidden">
+<div class="panel"><h3 data-i="orders">الطلبات</h3><div id="adminOrderTabs" class="orderTabs"></div><div id="adminOrders"></div></div>
+</section>
+</div></section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> HAMZAWI STORE — <span data-i="footer">جميع الحقوق محفوظة</span></div></footer>
+<script>
+const governorates={
+"تونس":["تونس المدينة","باب البحر","باب سويقة","المدينة","المنزه","المرسى","قرطاج","حلق الوادي"],
+"أريانة":["أريانة المدينة","رواد","سكرة","قلعة الأندلس","حي التضامن","المنيهلة"],
+"بن عروس":["بن عروس","المروج","حمام الأنف","حمام الشط","رادس","مقرين","فوشانة","المحمدية"],
+"منوبة":["منوبة","دوار هيشر","وادي الليل","طبربة","الجديدة","البطان"],
+"نابل":["نابل","الحمامات","دار شعبان الفهري","قربة","منزل تميم","قليبية","قرمبالية","بني خيار"],
+"زغوان":["زغوان","الفحص","الناظور","بئر مشارقة","صواف"],
+"بنزرت":["بنزرت","منزل بورقيبة","رأس الجبل","ماطر","منزل جميل","تينجة","غزالة"],
+"باجة":["باجة","مجاز الباب","تستور","نفزة","قبلاط","عمدون"],
+"جندوبة":["جندوبة","طبرقة","عين دراهم","بوسالم","غار الدماء","فرنانة"],
+"الكاف":["الكاف","الدهماني","تاجروين","قلعة سنان","نبر","ساقية سيدي يوسف"],
+"سليانة":["سليانة","مكثر","بوعرادة","كسرى","قعفور","الروحية"],
+"سوسة":["سوسة","حمام سوسة","أكودة","القلعة الكبرى","القلعة الصغرى","النفيضة","هرقلة","مساكن"],
+"المنستير":["المنستير","المكنين","جمال","قصر هلال","طبلبة","البقالطة","صيادة"],
+"المهدية":["المهدية","قصور الساف","الجم","الشابة","سيدي علوان","هبيرة"],
+"صفاقس":["صفاقس المدينة","ساقية الزيت","ساقية الداير","قرقنة","جبنيانة","عقارب","المحرس","طينة"],
+"القيروان":["القيروان","حفوز","الشبيكة","الوسلاتية","بوحجلة","حاجب العيون"],
+"القصرين":["القصرين","سبيطلة","فريانة","تالة","فوسانة","سبيبة","جدليان"],
+"سيدي بوزيد":["سيدي بوزيد","الرقاب","جلمة","المكناسي","بئر الحفي","منزل بوزيان"],
+"قابس":["قابس","مطماطة","مارث","الحامة","غنوش","منزل الحبيب"],
+"مدنين":["مدنين","جرجيس","جربة حومة السوق","جربة ميدون","بن قردان","بني خداش"],
+"تطاوين":["تطاوين","غمراسن","رمادة","ذهيبة","بئر الأحمر","الصمار"],
+"قفصة":["قفصة","المتلوي","الرديف","أم العرائس","القطار","السند"],
+"توزر":["توزر","نفطة","دقاش","حامة الجريد","تمغزة"],
+"قبلي":["قبلي","دوز","سوق الأحد","الفوار","رجيم معتوق"]
+};
+function setTheme(theme){
+ const selected=theme==="light"?"light":"dark";
+ document.documentElement.dataset.theme=selected;
+ try{localStorage.setItem("hw_theme",selected);}catch(err){console.warn("تعذر حفظ المظهر المختار",err);}
+ const picker=document.getElementById("themeSelect");if(picker)picker.value=selected;
+ const themeColor=document.querySelector('meta[name="theme-color"]');
+ if(themeColor)themeColor.setAttribute("content",selected==="light"?"#f5f7fb":"#10131b");
+}
+function initTheme(){
+ let saved="dark";try{saved=localStorage.getItem("hw_theme")||"dark";}catch(_){}
+ setTheme(saved);
+}
+function readJSON(key,fallback){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback;}catch(err){console.warn("تعذر قراءة البيانات المحلية:",key,err);return fallback;}}
+let account=readJSON("hw_account",null),authMode="login";
+let viewHistory=[],afterAuthView=null;
+function fillGovernorates(id,selected=""){const el=document.getElementById(id);if(!el)return;el.innerHTML='<option value="">'+t('chooseGovernorate')+'</option>'+Object.keys(governorates).map(g=>`<option value="${g}">${g}</option>`).join("");if(selected)el.value=selected;}
+function updateCities(govId,cityId,selected=""){const gov=document.getElementById(govId)?.value,city=document.getElementById(cityId);if(!city)return;city.innerHTML='<option value="">'+t('chooseCity')+'</option>'+(governorates[gov]||[]).map(c=>`<option value="${c}">${c}</option>`).join("");if(selected)city.value=selected;}
+function syncProfileAddress(){}
+
+function normalizePhone(v){return String(v||"").replace(/[^\d+]/g,"");}
+function findUserByPhone(phone){
+ const target=normalizePhone(phone);
+ const direct=readJSON("hw_user_phone_"+target,null);
+ if(direct)return direct;
+ // Backward compatibility: find accounts created by the previous email-based version.
+ for(let i=0;i<localStorage.length;i++){
+  const key=localStorage.key(i);
+  if(key&&key.startsWith("hw_user_")&&!key.startsWith("hw_user_phone_")){
+   try{const u=JSON.parse(localStorage.getItem(key)||"null");if(u&&normalizePhone(u.phone)===target)return u;}catch(_){}
+  }
+ }
+ return null;
+}
+function storeAccount(u){
+ const phoneKey=normalizePhone(u.phone);
+ if(!u.customerId)u.customerId="customer_"+Date.now()+"_"+phoneKey;
+ localStorage.setItem("hw_user_phone_"+phoneKey,JSON.stringify(u));
+ localStorage.setItem("hw_account",JSON.stringify(u));
+}
+function setAuthMode(mode){
+ authMode=mode;
+ document.getElementById("authChoice").classList.add("hidden");
+ document.getElementById("authForm").classList.remove("hidden");
+ document.getElementById("authTitle").textContent=mode==="register"?t("register"):t("login");
+ document.getElementById("registerFields").classList.toggle("hidden",mode!=="register");
+ document.getElementById("authSubmit").textContent=mode==="register"?t("register"):t("login");
+ document.getElementById("authPassword").autocomplete=mode==="register"?"new-password":"current-password";
+ document.getElementById("loginPhoneField").classList.toggle("hidden",mode!=="login");
+ document.getElementById("authPhoneLogin").required=mode==="login";
+ document.getElementById("authPhoneRegister").required=mode==="register";
+ document.getElementById("authSwitchText").classList.remove("hidden");
+ document.getElementById("authSwitchText").innerHTML=mode==="register"
+  ?t("hasAccount")+' <a href="#" onclick="setAuthMode(\'login\');return false" style="color:var(--accent)">'+t("login")+'</a>'
+  :t("noAccount")+' <a href="#" onclick="setAuthMode(\'register\');return false" style="color:var(--accent)">'+t("register")+'</a>';
+}
+function showAuth(){
+ document.getElementById("authChoice").classList.remove("hidden");
+ document.getElementById("authForm").classList.add("hidden");
+ document.getElementById("authSwitchText").classList.add("hidden");
+ document.getElementById("authTitle").textContent=t("authTitle");
+ show("authView");
+}
+function submitAuth(e){
+ e.preventDefault();
+ const password=document.getElementById("authPassword").value;
+ if(authMode==="register"){
+  const phone=normalizePhone(document.getElementById("authPhoneRegister").value);
+  if(phone.replace(/\D/g,"").length<8){alert(t("completeAccount"));return;}
+  if(findUserByPhone(phone)){alert(t("duplicatePhone"));return;}
+  account={phone,password,name:document.getElementById("authName").value,governorate:document.getElementById("authGovernorate").value,city:document.getElementById("authCity").value,address:document.getElementById("authAddress").value};
+  if(!account.name||!account.governorate||!account.city||!account.address){alert(t("completeAccount"));return;}
+  storeAccount(account);
+ }else{
+  const phone=normalizePhone(document.getElementById("authPhoneLogin").value);
+  const saved=findUserByPhone(phone);
+  if(!saved||saved.password!==password){alert(t("badCredentials"));return;}
+  account=saved;storeAccount(account);
+ }
+ updateHeaderAccount();
+ if(afterAuthView){
+  const target=afterAuthView;afterAuthView=null;
+  if(target==="checkoutView"){if(viewHistory[viewHistory.length-1]==="authView")viewHistory.pop();renderCheckout();show("checkoutView",true);}
+  else showAccount();
+ }else showAccount();
+}
+function updateHeaderAccount(){
+ const b=document.getElementById("authButton");
+ if(b){b.textContent=account?t("account"):t("auth");b.onclick=account?showAccount:showAuth;}
+}
+function switchAccountTab(tab){
+ const ordersPanel=document.getElementById("accountOrdersPanel"),addressPanel=document.getElementById("accountAddressPanel");
+ if(!ordersPanel||!addressPanel)return;
+ ordersPanel.classList.toggle("hidden",tab!=="orders");
+ addressPanel.classList.toggle("hidden",tab!=="address");
+ document.getElementById("ordersTabBtn").classList.toggle("active",tab==="orders");
+ document.getElementById("addressTabBtn").classList.toggle("active",tab==="address");
+}
+function showAccount(){
+ if(!account)return showAuth();
+ document.getElementById("accountPhone").textContent=account.phone||"";
+ document.getElementById("profileName").value=account.name||"";
+ document.getElementById("profilePhone").value=account.phone||"";
+ fillGovernorates("profileGovernorate",account.governorate);
+ updateCities("profileGovernorate","profileCity",account.city);
+ document.getElementById("profileAddress").value=account.address||"";
+ renderCompletedOrders();
+ switchAccountTab("orders");
+ show("accountView");
+}
+function saveAccount(e){
+ e.preventDefault();
+ const oldPhone=normalizePhone(account.phone);
+ const updated={
+  name:document.getElementById("profileName").value.trim(),
+  phone:normalizePhone(document.getElementById("profilePhone").value),
+  governorate:document.getElementById("profileGovernorate").value,
+  city:document.getElementById("profileCity").value,
+  address:document.getElementById("profileAddress").value.trim()
+ };
+ if(!updated.name||updated.phone.replace(/\D/g,"").length<8||!updated.governorate||!updated.city||!updated.address){alert(t("completeAccount"));return;}
+ if(updated.phone!==oldPhone&&findUserByPhone(updated.phone)){alert(t("duplicatePhone"));return;}
+ Object.assign(account,updated);
+ if(oldPhone&&oldPhone!==updated.phone)localStorage.removeItem("hw_user_phone_"+oldPhone);
+ storeAccount(account);
+ alert(t("accountSaved"));updateHeaderAccount();renderCompletedOrders();
+}
+function orderStatusLabel(status){return t(({pending:"statusReceived",preparing:"statusPreparing",out_for_delivery:"statusDelivery",completed:"completed",cancelled:"statusCancelled"})[status]||"statusReceived");}
+function orderStatusClass(status){return ["completed","cancelled","pending","preparing","out_for_delivery"].includes(status)?status:"pending";}
+function renderCompletedOrders(){
+ const el=document.getElementById("completedOrders");if(!el||!account)return;
+ const mine=orders.filter(o=>(account.customerId&&o.customerId&&o.customerId===account.customerId)||normalizePhone(o.customerPhone||o.phone)===normalizePhone(account.phone));
+ el.innerHTML=mine.length?mine.map(o=>`<div class="panel"><b>${t("orderNo")}${o.id}</b><p>${esc((Array.isArray(o.items)?o.items:[]).map(i=>(i.product||t("productFallback"))+" × "+(i.qty||1)).join("، "))}<br>${t("total")}: ${money(o.total)}<br>${esc(o.date)}</p><p><span class="orderStatus ${orderStatusClass(o.status)}">${orderStatusLabel(o.status)}</span></p>${o.status==="cancelled"?`<div class="muted">${t("cancelReasonPrefix")} ${esc(o.cancelReason||t("noReason"))}</div>`:""}${!["completed","cancelled","out_for_delivery"].includes(o.status)?`<button class="danger small" onclick="cancelOrder(${o.id},'customer')">${t("cancelOrder")}</button>`:""}</div>`).join(""):t("noOrders");
+}
+function logout(){account=null;afterAuthView=null;localStorage.removeItem("hw_account");updateHeaderAccount();home();}
+const translations={
+ar:{cart:"السلة",admin:"الإدارة",welcome:"مرحباً بك في متجرنا",headline:"اكتشف منتجاتك المفضلة واطلبها بسهولة",subhead:"تصفح المنتجات، اقرأ التفاصيل، أضف إلى السلة وأكد طلبك مع الدفع عند الاستلام.",browse:"تصفح المنتجات",products:"المنتجات",back:"← رجوع",cartTitle:"سلة المشتريات",checkout:"إتمام الطلب",cod:"الدفع نقداً عند استلام الطلب.",name:"الاسم الكامل",phone:"رقم الهاتف",address:"العنوان بالتفصيل",notes:"ملاحظات (اختياري)",confirm:"تأكيد الطلب",adminTitle:"لوحة إدارة المتجر",adminNote:"هذه نسخة تجريبية: المنتجات والطلبات محفوظة على هذا المتصفح فقط. يلزم ربط قاعدة بيانات وخادم لتشغيل متجر عام بأمان.",demoPin:"دخول مخصص لإدارة المتجر",pin:"رمز الإدارة",login:"دخول",addProduct:"إضافة منتج",priceLabel:"السعر (د.ت)",imageLabel:"رابط صورة المنتج (اختياري)",descLabel:"وصف المنتج",saveProduct:"حفظ المنتج",manageProducts:"إدارة المنتجات",orders:"الطلبات",footer:"جميع الحقوق محفوظة",details:"التفاصيل",addCart:"أضف إلى السلة",buy:"اشترِ الآن",available:"متوفر",unavailable:"غير متوفر",reference:"Référence",state:"État",qty:"الكمية",emptyCart:"السلة فارغة حالياً",total:"المجموع",remove:"حذف",continue:"مواصلة التسوق",emptyProducts:"لا توجد منتجات مطابقة.",orderSuccess:"تم تسجيل طلبك في هذه النسخة التجريبية.",orderNo:"رقم الطلب",delete:"حذف",noOrders:"لا توجد طلبات بعد",product:"منتج",search:"ابحث عن منتج...",currency:"د.ت",deliveryArea:"منطقة التوصيل",shipping:"رسوم التوصيل",grandTunis:"تونس الكبرى",otherGovernorates:"بقية الولايات",descEmpty:"لا توجد تفاصيل مضافة لهذا المنتج بعد.",auth:'تسجيل الدخول / إنشاء حساب',account:'حسابي',ordersTab:'الطلبات',addressTab:'عنواني',email:'البريد الإلكتروني',password:'كلمة المرور',fullName:'الاسم الكامل',phoneLabel:'رقم الهاتف',governorate:'الولاية',city:'المدينة / المعتمدية',detailAddress:'العنوان بالتفصيل',register:'إنشاء حساب جديد',saveAccount:'حفظ بياناتي وعنواني',showAddress:'عرض عنوان حسابي',logout:'تسجيل الخروج',chooseGovernorate:'اختر الولاية',chooseCity:'اختر المدينة',productsTotal:'مجموع المنتجات',deliveryFeeLabel:'رسوم التوصيل',accountSaved:'تم حفظ بياناتك وعنوانك',addressRequired:'يرجى تسجيل الدخول أولاً',completeAccount:'يرجى إكمال بيانات الحساب والعنوان',addressButton:'عنوان حسابي',completedOrders:'الطلبات المكتملة',noCompletedOrders:'لا توجد طلبات مكتملة بعد',markCompleted:'تحديد كمكتمل',completed:'مكتمل',phoneLogin:'رقم الهاتف',phonePlaceholder:'أدخل رقم هاتفك',orderDate:'تاريخ الطلب',duplicatePhone:'رقم الهاتف مسجل مسبقاً',badCredentials:'رقم الهاتف أو كلمة المرور غير صحيحة',statusReceived:'تم استلام طلبك بنجاح',statusPreparing:'طلبك قيد التجهيز',statusDelivery:'طلبك خرج للتوصيل',statusCancelled:'تم إلغاء الطلب',cancelOrder:'إلغاء الطلب',cancelReason:'سبب الإلغاء',noReason:'لم يذكر سبب',askCancelReason:'يرجى كتابة سبب إلغاء الطلب:',reasonRequired:'يرجى كتابة سبب الإلغاء',noOrders:'لا توجد طلبات بعد'},
+fr:{cart:"Panier",admin:"Administration",welcome:"Bienvenue dans notre boutique",headline:"Découvrez vos produits préférés et commandez facilement",subhead:"Parcourez les produits, consultez les détails, ajoutez au panier et payez à la livraison.",browse:"Voir les produits",products:"Produits",back:"← Retour",cartTitle:"Votre panier",checkout:"Finaliser la commande",cod:"Paiement en espèces à la livraison.",name:"Nom complet",phone:"Téléphone",address:"Adresse détaillée",notes:"Notes (facultatif)",confirm:"Confirmer la commande",adminTitle:"Tableau de bord",adminNote:"Version démo : produits et commandes sont enregistrés uniquement dans ce navigateur. Un serveur et une base de données sont nécessaires pour une boutique publique sécurisée.",demoPin:"Accès réservé à l’administration",pin:"Code administrateur",login:"Connexion",addProduct:"Ajouter un produit",priceLabel:"Prix (DT)",imageLabel:"URL de l’image (facultatif)",descLabel:"Description",saveProduct:"Enregistrer",manageProducts:"Gérer les produits",orders:"Commandes",footer:"Tous droits réservés",details:"Détails",addCart:"Ajouter au panier",buy:"Acheter",available:"Disponible",unavailable:"Indisponible",reference:"Référence",state:"État",qty:"Quantité",emptyCart:"Votre panier est vide",total:"Total",remove:"Supprimer",continue:"Continuer les achats",emptyProducts:"Aucun produit trouvé.",orderSuccess:"Commande enregistrée dans cette démo.",orderNo:"Commande n°",delete:"Supprimer",noOrders:"Aucune commande",product:"produit",search:"Rechercher un produit...",currency:"DT",deliveryArea:"Zone de livraison",shipping:"Frais de livraison",grandTunis:"Grand Tunis",otherGovernorates:"Autres gouvernorats",descEmpty:"Aucun détail ajouté pour ce produit.",auth:'Connexion / Créer un compte',account:'Mon compte',ordersTab:'Commandes',addressTab:'Mon adresse',email:'E-mail',password:'Mot de passe',fullName:'Nom complet',phoneLabel:'Téléphone',governorate:'Gouvernorat',city:'Ville / délégation',detailAddress:'Adresse détaillée',register:'Créer un compte',saveAccount:'Enregistrer mes informations et mon adresse',showAddress:'Afficher mon adresse',logout:'Déconnexion',chooseGovernorate:'Choisir un gouvernorat',chooseCity:'Choisir une ville',productsTotal:'Total des produits',deliveryFeeLabel:'Frais de livraison',accountSaved:'Informations enregistrées',addressRequired:'Veuillez d’abord vous connecter',completeAccount:'Veuillez compléter les informations et l’adresse',addressButton:'Mon adresse',completedOrders:'Commandes terminées',noCompletedOrders:'Aucune commande terminée pour le moment',markCompleted:'Marquer comme terminée',completed:'Terminée',phoneLogin:'Numéro de téléphone',phonePlaceholder:'Saisissez votre numéro',orderDate:'Date de commande',duplicatePhone:'Ce numéro de téléphone est déjà enregistré',badCredentials:'Numéro de téléphone ou mot de passe incorrect',statusReceived:"Commande reçue",statusPreparing:"Préparation en cours",statusDelivery:"Commande en cours de livraison",statusCancelled:"Commande annulée",cancelOrder:"Annuler la commande",cancelReason:"Motif d’annulation",noReason:"Aucun motif indiqué",askCancelReason:"Veuillez indiquer le motif de l’annulation :",reasonRequired:"Veuillez saisir un motif d’annulation",noOrders:"Aucune commande"},
+en:{cart:"Cart",admin:"Admin",welcome:"Welcome to our store",headline:"Discover your favorite products and order with ease",subhead:"Browse products, read details, add to cart and pay when your order arrives.",browse:"Browse products",products:"Products",back:"← Back",cartTitle:"Shopping cart",checkout:"Checkout",cod:"Cash payment upon delivery.",name:"Full name",phone:"Phone number",address:"Detailed address",notes:"Notes (optional)",confirm:"Place order",adminTitle:"Store dashboard",adminNote:"Demo version: products and orders are stored only in this browser. A server and database are required for a secure public store.",demoPin:"Store administration only",pin:"Admin code",login:"Log in",addProduct:"Add product",priceLabel:"Price (TND)",imageLabel:"Product image URL (optional)",descLabel:"Product description",saveProduct:"Save product",manageProducts:"Manage products",orders:"Orders",footer:"All rights reserved",details:"Details",addCart:"Add to cart",buy:"Buy now",available:"Available",unavailable:"Unavailable",reference:"Reference",state:"Status",qty:"Quantity",emptyCart:"Your cart is empty",total:"Total",remove:"Remove",continue:"Continue shopping",emptyProducts:"No matching products.",orderSuccess:"Your order was saved in this demo.",orderNo:"Order #",delete:"Delete",noOrders:"No orders yet",product:"product",search:"Search products...",currency:"TND",deliveryArea:"Delivery area",shipping:"Delivery fee",grandTunis:"Greater Tunis",otherGovernorates:"Other governorates",descEmpty:"No details have been added for this product yet.",auth:'Log in / Create account',account:'My account',ordersTab:'Orders',addressTab:'My address',email:'Email address',password:'Password',fullName:'Full name',phoneLabel:'Phone number',governorate:'Governorate',city:'City / district',detailAddress:'Detailed address',register:'Create account',saveAccount:'Save my details and address',showAddress:'Show my account address',logout:'Log out',chooseGovernorate:'Choose governorate',chooseCity:'Choose city',productsTotal:'Products subtotal',deliveryFeeLabel:'Delivery fee',accountSaved:'Your details and address have been saved',addressRequired:'Please log in first',completeAccount:'Please complete your account details and address',addressButton:'My address',completedOrders:'Completed orders',noCompletedOrders:'No completed orders yet',markCompleted:'Mark as completed',completed:'Completed',phoneLogin:'Phone number',phonePlaceholder:'Enter your phone number',orderDate:'Order date',duplicatePhone:'This phone number is already registered',badCredentials:'Incorrect phone number or password',statusReceived:"Order received",statusPreparing:"Your order is being prepared",statusDelivery:"Your order is out for delivery",statusCancelled:"Order cancelled",cancelOrder:"Cancel order",cancelReason:"Cancellation reason",noReason:"No reason provided",askCancelReason:"Please enter a reason for cancelling this order:",reasonRequired:"Please enter a cancellation reason",noOrders:"No orders yet"}
+};
+// Complete UI dictionaries: all interface copy must pass through t() so page changes
+// and language changes stay synchronized. Product names/descriptions and Tunisian
+// governorate/city names remain user/content data and are intentionally not translated.
+Object.assign(translations.ar,{imagePlaceholder:"ضع رابط كل صورة في سطر مستقل", langSelect:"اختيار اللغة", themeSelectLabel:"اختيار المظهر",hasAccount:"لديك حساب بالفعل؟", noAccount:"ليس لديك حساب؟", referencePlaceholder:"مرجع المنتج", productImagePlaceholder:"https://image-1.jpg\nhttps://image-2.jpg", imageAlt:"صورة المنتج رقم", productFallback:"منتج", notesPrefix:"ملاحظات:", deliveryArea:"منطقة التوصيل",
+ themeLabel:"المظهر", themeDark:"أسود", themeLight:"أبيض", authPrompt:"اختر طريقة المتابعة:",
+ backToStore:"العودة إلى المتجر", adminProductsTab:"إدارة المنتجات", adminCustomersTab:"العملاء وطلباتهم", adminOrdersTab:"إدارة الطلبات",
+ productName:"اسم المنتج", reference:"المرجع", state:"الحالة", available:"متوفر", unavailable:"غير متوفر",
+ imageUrls:"روابط صور المنتج (ضع كل رابط في سطر مستقل)", imageUrlsHint:"يمكنك إضافة عدة صور، وتعديلها أو حذفها من هذه الخانة.",
+ imagePlaceholder:"ضع رابط كل صورة في سطر مستقل", cancelEdit:"إلغاء التعديل", edit:"تعديل", imageCount:"صورة",
+ customerDatabase:"قاعدة بيانات العملاء المسجلين وطلباتهم", customerHelp:"اختر العميل لعرض طلباته السابقة وتفاصيل كل طلب.", customerCount:"عدد العملاء المسجلين", customerSearch:"ابحث بالاسم أو رقم الهاتف أو الولاية...",
+ customerName:"اسم العميل", customerPhone:"رقم الهاتف", customerRegion:"الولاية / المدينة", customerAddress:"العنوان", customerOrders:"الطلبات",
+ viewOrders:"عرض {count} طلب", noCustomerOrders:"لم يقم هذا العميل بأي طلب بعد.", noCustomers:"لا يوجد عملاء مسجلون حتى الآن.", noSearchResults:"لا توجد نتائج مطابقة للبحث.",
+ orderPending:"طلبات جديدة", orderPreparing:"قيد التجهيز", orderDelivery:"خرجت للتوصيل", orderCompleted:"مكتملة", orderCancelled:"ملغاة", noStatusOrders:"لا توجد طلبات في هذه الحالة حالياً.",
+ addressPrefix:"العنوان:", deliveryPhone:"هاتف التوصيل:", shippingShort:"التوصيل:", notesPrefix:"ملاحظات:", cancelReasonPrefix:"سبب الإلغاء:", noReasonShort:"لم يذكر",
+ cartProductHint:"اضغط لعرض المنتج وتفاصيله", editProduct:"تعديل المنتج", saveChanges:"حفظ التعديلات", incorrectAdminCode:"رمز الإدارة غير صحيح.",
+ invalidProduct:"يرجى إدخال اسم وسعر صحيحين.", chooseGovernorate:"اختر الولاية", chooseCity:"اختر المدينة",
+ addressPlaceholder:"اسم الشارع، رقم المنزل، الحي، وأقرب علامة مميزة...", search:"ابحث عن منتج...", authTitle:"تسجيل الدخول أو إنشاء حساب",
+ statusReceived:"تم استلام طلبك بنجاح", statusPreparing:"طلبك قيد التجهيز", statusDelivery:"طلبك خرج للتوصيل", statusCancelled:"تم إلغاء الطلب",
+ cancelOrder:"إلغاء الطلب", cancelReason:"سبب الإلغاء", noReason:"لم يذكر سبب", askCancelReason:"يرجى كتابة سبب إلغاء الطلب:", reasonRequired:"يرجى كتابة سبب الإلغاء",
+ badCredentials:"رقم الهاتف أو كلمة المرور غير صحيحة", duplicatePhone:"رقم الهاتف مسجل مسبقاً", accountSaved:"تم حفظ بياناتك وعنوانك", completeAccount:"يرجى إكمال بيانات الحساب والعنوان",
+ orderSuccess:"تم تسجيل طلبك في هذه النسخة التجريبية.", shipping:"رسوم التوصيل", total:"المجموع", orderNo:"رقم الطلب"
+});
+Object.assign(translations.fr,{imagePlaceholder:"Saisissez une URL d’image par ligne", langSelect:"Choisir la langue", themeSelectLabel:"Choisir le thème",hasAccount:"Vous avez déjà un compte ?", noAccount:"Vous n’avez pas de compte ?", referencePlaceholder:"Référence du produit", productImagePlaceholder:"https://image-1.jpg\nhttps://image-2.jpg", imageAlt:"Image du produit n°", productFallback:"Produit", notesPrefix:"Notes :", deliveryArea:"Zone de livraison",
+ themeLabel:"Thème", themeDark:"Noir", themeLight:"Blanc", authPrompt:"Choisissez une méthode pour continuer :", backToStore:"Retour à la boutique",
+ adminProductsTab:"Gestion des produits", adminCustomersTab:"Clients et commandes", adminOrdersTab:"Gestion des commandes",
+ productName:"Nom du produit", reference:"Référence", state:"État", available:"Disponible", unavailable:"Indisponible",
+ imageUrls:"Liens des images du produit (un lien par ligne)", imageUrlsHint:"Vous pouvez ajouter, modifier ou supprimer plusieurs images ici.", imagePlaceholder:"Saisissez une URL d’image par ligne", cancelEdit:"Annuler la modification", edit:"Modifier", imageCount:"image(s)",
+ customerDatabase:"Base de données des clients et de leurs commandes", customerHelp:"Sélectionnez un client pour consulter ses anciennes commandes et leurs détails.", customerCount:"Nombre de clients inscrits", customerSearch:"Rechercher par nom, téléphone ou gouvernorat...",
+ customerName:"Nom du client", customerPhone:"Téléphone", customerRegion:"Gouvernorat / ville", customerAddress:"Adresse", customerOrders:"Commandes",
+ viewOrders:"Afficher {count} commande(s)", noCustomerOrders:"Ce client n’a encore passé aucune commande.", noCustomers:"Aucun client inscrit pour le moment.", noSearchResults:"Aucun résultat correspondant.",
+ orderPending:"Nouvelles commandes", orderPreparing:"En préparation", orderDelivery:"En livraison", orderCompleted:"Terminées", orderCancelled:"Annulées", noStatusOrders:"Aucune commande dans cet état pour le moment.",
+ addressPrefix:"Adresse :", deliveryPhone:"Téléphone de livraison :", shippingShort:"Livraison :", notesPrefix:"Notes :", cancelReasonPrefix:"Motif d’annulation :", noReasonShort:"Non précisé",
+ cartProductHint:"Cliquez pour voir le produit et ses détails", editProduct:"Modifier le produit", saveChanges:"Enregistrer les modifications", incorrectAdminCode:"Code administrateur incorrect.",
+ invalidProduct:"Veuillez saisir un nom et un prix valides.", chooseGovernorate:"Choisir un gouvernorat", chooseCity:"Choisir une ville",
+ addressPlaceholder:"Rue, numéro, quartier et point de repère...", search:"Rechercher un produit...", authTitle:"Connexion ou création de compte",
+ statusReceived:"Commande reçue", statusPreparing:"Commande en préparation", statusDelivery:"Commande en cours de livraison", statusCancelled:"Commande annulée",
+ cancelOrder:"Annuler la commande", cancelReason:"Motif d’annulation", noReason:"Aucun motif indiqué", askCancelReason:"Veuillez indiquer le motif de l’annulation :", reasonRequired:"Veuillez saisir un motif d’annulation",
+ badCredentials:"Numéro de téléphone ou mot de passe incorrect", duplicatePhone:"Ce numéro de téléphone est déjà enregistré", accountSaved:"Vos informations et votre adresse ont été enregistrées", completeAccount:"Veuillez compléter les informations du compte et l’adresse",
+ orderSuccess:"Votre commande a été enregistrée dans cette version de démonstration.", shipping:"Frais de livraison", total:"Total", orderNo:"Commande n°"
+});
+Object.assign(translations.en,{imagePlaceholder:"Enter one image URL per line", langSelect:"Choose language", themeSelectLabel:"Choose appearance",hasAccount:"Already have an account?", noAccount:"Don't have an account?", referencePlaceholder:"Product reference", productImagePlaceholder:"https://image-1.jpg\nhttps://image-2.jpg", imageAlt:"Product image", productFallback:"Product", notesPrefix:"Notes:", deliveryArea:"Delivery area",
+ themeLabel:"Theme", themeDark:"Black", themeLight:"White", authPrompt:"Choose how you would like to continue:", backToStore:"Back to store",
+ adminProductsTab:"Manage products", adminCustomersTab:"Customers and orders", adminOrdersTab:"Manage orders",
+ productName:"Product name", reference:"Reference", state:"Status", available:"Available", unavailable:"Unavailable",
+ imageUrls:"Product image links (one URL per line)", imageUrlsHint:"You can add, edit, or remove multiple images here.", imagePlaceholder:"Enter one image URL per line", cancelEdit:"Cancel editing", edit:"Edit", imageCount:"image(s)",
+ customerDatabase:"Registered customers and their orders", customerHelp:"Select a customer to view previous orders and their details.", customerCount:"Registered customers", customerSearch:"Search by name, phone number, or governorate...",
+ customerName:"Customer name", customerPhone:"Phone number", customerRegion:"Governorate / city", customerAddress:"Address", customerOrders:"Orders",
+ viewOrders:"View {count} order(s)", noCustomerOrders:"This customer has not placed an order yet.", noCustomers:"No customers have registered yet.", noSearchResults:"No matching results found.",
+ orderPending:"New orders", orderPreparing:"Preparing", orderDelivery:"Out for delivery", orderCompleted:"Completed", orderCancelled:"Cancelled", noStatusOrders:"There are no orders in this status at the moment.",
+ addressPrefix:"Address:", deliveryPhone:"Delivery phone:", shippingShort:"Delivery:", notesPrefix:"Notes:", cancelReasonPrefix:"Cancellation reason:", noReasonShort:"Not provided",
+ cartProductHint:"Select to view the product and its details", editProduct:"Edit product", saveChanges:"Save changes", incorrectAdminCode:"Incorrect admin code.",
+ invalidProduct:"Please enter a valid product name and price.", chooseGovernorate:"Choose a governorate", chooseCity:"Choose a city",
+ addressPlaceholder:"Street, building number, neighborhood, and nearby landmark...", search:"Search products...", authTitle:"Log in or create an account",
+ statusReceived:"Your order has been received", statusPreparing:"Your order is being prepared", statusDelivery:"Your order is out for delivery", statusCancelled:"Order cancelled",
+ cancelOrder:"Cancel order", cancelReason:"Cancellation reason", noReason:"No reason provided", askCancelReason:"Please enter a reason for cancelling this order:", reasonRequired:"Please enter a cancellation reason",
+ badCredentials:"Incorrect phone number or password", duplicatePhone:"This phone number is already registered", accountSaved:"Your details and address have been saved", completeAccount:"Please complete your account details and address",
+ orderSuccess:"Your order was saved in this demo version.", shipping:"Delivery fee", total:"Total", orderNo:"Order #"
+});
+let lang="ar",products=readJSON("hw_products",null)||[
+{id:1,name:"سماعة ألعاب احترافية",price:89.9,image:"",emoji:"🎧",desc:"سماعة مريحة للألعاب مع صوت واضح وميكروفون للمحادثة.\n\n• تصميم مريح\n• مناسبة للألعاب والاستخدام اليومي\n• يرجى التأكد من توافق المنفذ مع جهازك"},
+{id:2,name:"يد تحكم لاسلكية",price:129,image:"",emoji:"🎮",desc:"يد تحكم للألعاب بتصميم مريح واستجابة دقيقة.\n\n• قبضة مريحة\n• أزرار سهلة الاستخدام\n• تفاصيل التوافق تضاف حسب المنتج الفعلي"},
+{id:3,name:"قاعدة شحن",price:49.5,image:"",emoji:"🔋",desc:"قاعدة عملية لشحن وحدات التحكم وتنظيم مساحة اللعب."},
+{id:4,name:"إكسسوار ألعاب",price:35,image:"",emoji:"🕹️",desc:"إكسسوار إضافي لتحسين تجربة اللعب."}
+];
+let cart=readJSON("hw_cart",[]),orders=readJSON("hw_orders",[]),current=null,detailQty=1;
+if(!Array.isArray(products))products=[];if(!Array.isArray(cart))cart=[];if(!Array.isArray(orders))orders=[];
+const t=k=>translations[lang][k]||k, money=n=>Number(n).toFixed(3)+" "+t("currency");
+function persist(){localStorage.setItem("hw_products",JSON.stringify(products));localStorage.setItem("hw_cart",JSON.stringify(cart));localStorage.setItem("hw_orders",JSON.stringify(orders));}
+function setLang(v){
+ const nextLang=translations[v]?v:"ar";
+ const active=document.querySelector(".view.active")?.id;
+ const savedDetailQty=detailQty;
+ const selectedValues={
+  authGovernorate:document.getElementById("authGovernorate")?.value||"",
+  authCity:document.getElementById("authCity")?.value||"",
+  buyerGovernorate:document.getElementById("buyerGovernorate")?.value||"",
+  buyerCity:document.getElementById("buyerCity")?.value||"",
+  profileGovernorate:document.getElementById("profileGovernorate")?.value||"",
+  profileCity:document.getElementById("profileCity")?.value||""
+ };
+ lang=nextLang;
+ try{localStorage.setItem("hw_lang",lang);}catch(_){}
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ const languagePicker=document.getElementById("lang");if(languagePicker)languagePicker.value=lang;
+ document.querySelectorAll("[data-i]").forEach(el=>{const key=el.dataset.i;el.textContent=t(key);});
+ document.querySelectorAll("[data-ph]").forEach(el=>{el.placeholder=t(el.dataset.ph);});
+ document.querySelectorAll("[data-aria]").forEach(el=>{el.setAttribute("aria-label",t(el.dataset.aria));});
+ const themeLabel=document.querySelector(".themeLabel");if(themeLabel)themeLabel.textContent=t("themeLabel");
+ const themePicker=document.getElementById("themeSelect");if(themePicker){themePicker.options[0].text=t("themeDark");themePicker.options[1].text=t("themeLight");}
+ ["authGovernorate","buyerGovernorate","profileGovernorate"].forEach(id=>fillGovernorates(id,selectedValues[id]));
+ updateCities("authGovernorate","authCity",selectedValues.authCity);
+ updateCities("buyerGovernorate","buyerCity",selectedValues.buyerCity);
+ updateCities("profileGovernorate","profileCity",selectedValues.profileCity);
+ updateHeaderAccount();
+ if(active==="homeView")renderProducts();
+ else if(active==="detailView"&&current){showDetail(current.id);detailQty=savedDetailQty;const qtyEl=document.getElementById("detailQty");if(qtyEl)qtyEl.textContent=detailQty;}
+ else if(active==="cartView")showCart();
+ else if(active==="checkoutView")renderCheckout();
+ else if(active==="adminView"&&!document.getElementById("adminPanel").classList.contains("hidden")){renderAdmin();if(document.getElementById("pId").value){document.getElementById("productFormTitle").textContent=t("editProduct");document.getElementById("productSaveButton").textContent=t("saveChanges");}}
+ else if(active==="authView"){
+  document.getElementById("authTitle").textContent=t("authTitle");
+  const prompt=document.querySelector("#authChoice p");if(prompt)prompt.textContent=t("authPrompt");
+  const authButtons=document.querySelectorAll("#authChoice button");if(authButtons[0])authButtons[0].textContent=t("login");if(authButtons[1])authButtons[1].textContent=t("register");
+  if(!document.getElementById("authForm").classList.contains("hidden"))setAuthMode(authMode);
+  else document.getElementById("authSwitchText").classList.add("hidden");
+ }
+ else if(active==="accountView"&&account){
+  document.getElementById("accountPhone").textContent=account.phone||"";
+  renderCompletedOrders();
+ }
+}
+
+function show(id,replaceCurrent=false){
+ const next=document.getElementById(id);if(!next)return;
+ const active=document.querySelector(".view.active")?.id;
+ if(active&&active!==id&&!replaceCurrent)viewHistory.push(active);
+ document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+ next.classList.add("active");window.scrollTo(0,0);
+}
+function backOnce(){
+ const previous=viewHistory.pop();
+ if(previous&&document.getElementById(previous)){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.getElementById(previous).classList.add("active");window.scrollTo(0,0);
+ }else home();
+}
+function backFromAuth(){afterAuthView=null;backOnce();}
+function home(){afterAuthView=null;viewHistory=[];show("homeView");renderProducts()}
+function productImages(p){const list=Array.isArray(p.images)?p.images.filter(Boolean):[];if(!list.length&&p.image)list.push(p.image);return [...new Set(list)];}
+function firstProductImage(p){return productImages(p)[0]||"";}
+function renderProducts(){let q=(document.getElementById("search").value||"").toLowerCase();let list=products.filter(p=>p.name.toLowerCase().includes(q));document.getElementById("productGrid").innerHTML=list.length?list.map(p=>{const img=firstProductImage(p);return `<article class="product"><div class="productImg">${img?`<img src="${esc(img)}" alt="">`:p.emoji||"🛍️"}</div><div class="productInfo"><h3>${esc(p.name)}</h3><div class="cardState">${p.state==="unavailable"?t("unavailable"):t("available")}</div><div class="price">${money(p.price)}</div><div class="productBtns"><button onclick="showDetail(${p.id})">${t("details")}</button><button class="secondary" onclick="addCart(${p.id})">＋</button></div></div></article>`}).join(""):`<div class="empty">${t("emptyProducts")}</div>`;updateCount()}
+function showDetail(id){current=products.find(p=>p.id===id);if(!current)return home();detailQty=1;const imgs=productImages(current);document.getElementById("detailContent").innerHTML=`<div class="detail"><div><div class="galleryMain" id="galleryMain">${imgs.length?`<img src="${esc(imgs[0])}" alt="">`:current.emoji||"🛍️"}</div>${imgs.length>1?`<div class="galleryThumbs">${imgs.map((src,i)=>`<button type="button" class="galleryThumb ${i===0?"active":""}" onclick="selectProductImage(${i})"><img src="${esc(src)}" alt="${t("imageAlt")} ${i+1}"></button>`).join("")}</div>`:""}</div><div><div class="detailHeading"><div class="detailEyebrow">${t("details")}</div><h1>${esc(current.name)}</h1></div><div class="productMeta" aria-label="${t("details")}"><div class="metaItem"><span class="metaIcon" aria-hidden="true">⌁</span><div class="metaText"><small>${t("reference")}</small><strong>${esc(current.reference||"—")}</strong></div></div><div class="metaItem"><span class="metaIcon" aria-hidden="true">◷</span><div class="metaText"><small>${t("state")}</small><strong>${current.state==="unavailable"?t("unavailable"):t("available")}</strong></div></div></div><div class="price">${money(current.price)}</div><h3>${t("details")}</h3><p class="desc">${esc(current.desc||t("descEmpty"))}</p><div class="qty"><span>${t("qty")}:</span><button class="secondary" onclick="changeQty(-1)">−</button><b id="detailQty">1</b><button class="secondary" onclick="changeQty(1)">＋</button></div><div class="productBtns"><button ${current.state==="unavailable"?"disabled":""} onclick="addCart(${current.id},detailQty)">${t("addCart")}</button><button class="secondary" ${current.state==="unavailable"?"disabled":""} onclick="addCart(${current.id},detailQty);showCart()">${t("buy")}</button></div></div></div>`;show("detailView")}
+function selectProductImage(index){if(!current)return;const imgs=productImages(current),main=document.getElementById("galleryMain");if(!imgs[index]||!main)return;main.innerHTML=`<img src="${esc(imgs[index])}" alt="">`;document.querySelectorAll(".galleryThumb").forEach((b,i)=>b.classList.toggle("active",i===index));}
+function changeQty(n){detailQty=Math.max(1,detailQty+n);document.getElementById("detailQty").textContent=detailQty}
+function addCart(id,q=1){let p=products.find(x=>x.id===id);if(!p)return;if(p.state==="unavailable"){toast(t("unavailable"));return;}let row=cart.find(x=>x.id===id);if(row)row.qty+=q;else cart.push({id,qty:q});persist();updateCount();if(!document.getElementById("detailView").classList.contains("active"))toast(t("addCart"))}
+function updateCount(){document.getElementById("cartCount").textContent=cart.reduce((a,x)=>a+x.qty,0)}
+function total(){return cart.reduce((s,x)=>{let p=products.find(p=>p.id===x.id);return s+(p?p.price*x.qty:0)},0)}
+function deliveryFee(){const g=document.getElementById("buyerGovernorate")?.value||"";return ["تونس","أريانة","بن عروس","منوبة"].includes(g)?5:8}
+function showCart(){show("cartView");let el=document.getElementById("cartItems");el.innerHTML=cart.length?cart.map(x=>{let p=products.find(p=>p.id===x.id);if(!p)return "";const img=firstProductImage(p);return `<div class="cartRow cartProductRow"><button type="button" class="cartProductLink" onclick="showDetail(${p.id})" aria-label="${t("details")}: ${esc(p.name)}"><span class="cartProductThumb">${img?`<img src="${esc(img)}" alt="">`:p.emoji||"🛍️"}</span><span class="cartProductText"><b>${esc(p.name)}</b><span class="muted">${t("cartProductHint")}</span><span class="muted">${money(p.price)} × ${x.qty}</span></span></button><div class="cartRowActions"><b>${money(p.price*x.qty)}</b><button class="danger small" onclick="removeCart(${p.id})">${t("remove")}</button></div></div>`}).join(""):`<div class="empty">${t("emptyCart")}</div>`;document.getElementById("cartSummary").innerHTML=cart.length?`<div class="panel"><h3>${t("total")}: <span class="price">${money(total())}</span></h3><button onclick="beginCheckout()">${t("checkout")}</button> <button class="secondary" onclick="home()">${t("continue")}</button></div>`:""}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);persist();showCart();updateCount()}
+function beginCheckout(){
+ if(!cart.length)return;
+ if(!account){
+  afterAuthView="checkoutView";
+  showAuth();
+  return;
+ }
+ renderCheckout();show("checkoutView");
+}
+function renderCheckout(){const gov=document.getElementById("buyerGovernorate"),city=document.getElementById("buyerCity");if(!gov.options.length)fillGovernorates("buyerGovernorate");if(account&&!gov.value){gov.value=account.governorate||"";updateCities("buyerGovernorate","buyerCity",account.city||"");}else if(city.options.length<=1){updateCities("buyerGovernorate","buyerCity");}if(account){document.getElementById("buyerName").value=account.name||"";document.getElementById("buyerPhone").value=account.phone||"";if(!document.getElementById("buyerAddress").value)document.getElementById("buyerAddress").value=account.address||"";}let fee=deliveryFee();document.getElementById("checkoutTotal").innerHTML=`${t("productsTotal")}: ${money(total())}<br>${t("deliveryFeeLabel")}: ${money(fee)}<br><strong>${t("total")}: ${money(total()+fee)}</strong>`}
+function submitOrder(e){
+ e.preventDefault();
+ if(!account){afterAuthView="checkoutView";showAuth();return;}
+ if(!cart.length)return;let order={id:Date.now(),status:"pending",customerId:account?.customerId||"",customerPhone:normalizePhone(account?.phone||""),customerName:account?.name||"",name:document.getElementById("buyerName").value,phone:document.getElementById("buyerPhone").value,address:document.getElementById("buyerAddress").value,governorate:document.getElementById("buyerGovernorate").value,city:document.getElementById("buyerCity").value,shippingFee:deliveryFee(),notes:document.getElementById("buyerNotes").value,items:cart.map(x=>({...x,product:products.find(p=>p.id===x.id)?.name||t("productFallback")})),subtotal:total(),total:total()+deliveryFee(),date:new Date().toLocaleString(({ar:"ar-TN",fr:"fr-FR",en:"en-GB"})[lang])};orders.unshift(order);cart=[];persist();e.target.reset();updateCount();alert(t("orderSuccess")+" "+t("orderNo")+order.id);home()}
+function showAdmin(){show("adminView")}
+function loginAdmin(){if(document.getElementById("adminPin").value==="1234"){document.getElementById("adminLogin").classList.add("hidden");document.getElementById("adminPanel").classList.remove("hidden");renderAdmin()}else alert(t("incorrectAdminCode"))}
+function saveProduct(e){
+ e.preventDefault();
+ const id=Number(document.getElementById("pId").value);
+ const name=document.getElementById("pName").value.trim();
+ const price=Number(document.getElementById("pPrice").value);
+ const desc=document.getElementById("pDesc").value.trim();
+ const reference=document.getElementById("pReference").value.trim();
+ const state=document.getElementById("pState").value==="unavailable"?"unavailable":"available";
+ const images=[...new Set(document.getElementById("pImages").value.split(/\r?\n|,/).map(x=>x.trim()).filter(Boolean))];
+ if(!name||!Number.isFinite(price)||price<0){alert(t("invalidProduct"));return;}
+ if(id){const p=products.find(x=>x.id===id);if(!p)return;Object.assign(p,{name,price,desc,reference,state,images,image:images[0]||""});}
+ else products.unshift({id:Date.now(),name,price,desc,reference,state,images,image:images[0]||"",emoji:"🛍️"});
+ persist();resetProductForm();renderAdmin();renderProducts();
+}
+function editProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ document.getElementById("pId").value=p.id;
+ document.getElementById("pName").value=p.name||"";
+ document.getElementById("pPrice").value=p.price??"";
+ document.getElementById("pReference").value=p.reference||"";
+ document.getElementById("pState").value=p.state==="unavailable"?"unavailable":"available";
+ document.getElementById("pDesc").value=p.desc||"";
+ document.getElementById("pImages").value=productImages(p).join("\n");
+ document.getElementById("productFormTitle").textContent=t("editProduct");
+ document.getElementById("productSaveButton").textContent=t("saveChanges");
+ document.getElementById("cancelProductEdit").classList.remove("hidden");
+ document.getElementById("productFormTitle").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function resetProductForm(){
+ document.getElementById("productForm").reset();
+ document.getElementById("pId").value="";
+ document.getElementById("productFormTitle").textContent=t("addProduct");
+ document.getElementById("productSaveButton").textContent=t("saveProduct");
+ document.getElementById("cancelProductEdit").classList.add("hidden");
+}
+function showAdminTab(tab,button){
+ window.activeAdminTab=tab;
+ document.querySelectorAll("#adminPanel .adminTabPanel").forEach(el=>el.classList.add("hidden"));
+ const panel=document.getElementById("admin"+tab.charAt(0).toUpperCase()+tab.slice(1)+"Tab");
+ if(panel)panel.classList.remove("hidden");
+ document.querySelectorAll("#adminPanel .adminTab").forEach(el=>el.classList.remove("active"));
+ if(button)button.classList.add("active");
+ if(tab==="customers")renderAdminCustomers(document.getElementById("customerSearch")?.value||"");
+ if(tab==="orders")renderAdminOrders();
+}
+function renderAdmin(){
+ document.getElementById("adminProducts").innerHTML=products.map(p=>{const img=firstProductImage(p);return `<div class="adminProduct"><div class="adminThumb">${img?`<img src="${esc(img)}" alt="">`:p.emoji||"🛍️"}</div><div class="adminProductInfo"><b>${esc(p.name)}</b><span class="muted">${money(p.price)} · ${productImages(p).length} ${t("imageCount")}</span></div><div class="adminActions"><button class="secondary small" onclick="editProduct(${p.id})">${t("edit")}</button><button class="danger small" onclick="deleteProduct(${p.id})">${t("delete")}</button></div></div>`}).join("")||t("emptyProducts");
+ renderAdminOrders();
+ renderAdminCustomers(document.getElementById("customerSearch")?.value||"");
+ const selected=window.activeAdminTab||"products";
+ const panel=document.getElementById("admin"+selected.charAt(0).toUpperCase()+selected.slice(1)+"Tab");
+ document.querySelectorAll("#adminPanel .adminTabPanel").forEach(el=>el.classList.toggle("hidden",el!==panel));
+ document.querySelectorAll("#adminPanel .adminTab").forEach((el,i)=>el.classList.toggle("active",["products","customers","orders"][i]===selected));
+}
+function getRegisteredCustomers(){
+ const found=new Map();
+ for(let i=0;i<localStorage.length;i++){
+  const key=localStorage.key(i);
+  if(!key||!key.startsWith("hw_user_"))continue;
+  const u=readJSON(key,null);
+  if(u&&u.phone){
+   const phone=normalizePhone(u.phone);
+   if(!u.customerId)u.customerId="customer_legacy_"+phone;
+   found.set(phone,u);
+  }
+ }
+ return [...found.values()].sort((a,b)=>String(a.name||"").localeCompare(String(b.name||""),"ar"));
+}
+function renderAdminCustomers(query=""){
+ const el=document.getElementById("adminCustomers");if(!el)return;
+ const customers=getRegisteredCustomers();
+ const count=document.getElementById("customerDbCount");
+ if(count)count.textContent=t("customerCount")+": "+customers.length;
+ const q=String(query||"").trim().toLocaleLowerCase("ar");
+ const filtered=customers.filter(u=>[u.name,u.phone,u.governorate,u.city,u.address].some(v=>String(v||"").toLocaleLowerCase("ar").includes(q)));
+ el.innerHTML=filtered.length?`<div class="customerTableWrap"><table class="customerTable"><thead><tr><th>#</th><th>${t("customerName")}</th><th>${t("customerPhone")}</th><th>${t("customerRegion")}</th><th>${t("customerAddress")}</th><th>${t("customerOrders")}</th></tr></thead><tbody>${filtered.map((u,i)=>{
+  const customerOrders=orders.filter(o=>(u.customerId&&o.customerId&&o.customerId===u.customerId)||normalizePhone(o.customerPhone||o.phone)===normalizePhone(u.phone)).sort((a,b)=>Number(b.id)-Number(a.id));
+  const orderDetails=customerOrders.length?customerOrders.map(o=>`<div class="customerOrderItem"><b>${t("orderNo")}${o.id}</b><div>${(Array.isArray(o.items)?o.items:[]).map(it=>esc(it.product)+" × "+esc(it.qty)).join(lang==="ar"?"، ":", ")}</div><div class="customerOrderMeta"><span>${esc(o.date||"")}</span><span class="orderStatus ${orderStatusClass(o.status)}">${orderStatusLabel(o.status)}</span><b>${money(o.total||0)}</b></div><div class="muted">${t("addressPrefix")} ${esc(o.address||"—")} · ${t("deliveryPhone")} ${esc(o.phone||"—")}</div>${o.shippingFee!==undefined?`<div class="muted">${t("shippingShort")} ${money(o.shippingFee)}</div>`:""}${o.notes?`<div class="muted">${t("notesPrefix")} ${esc(o.notes)}</div>`:""}${o.status==="cancelled"?`<div class="muted">${t("cancelReasonPrefix")} ${esc(o.cancelReason||t("noReasonShort"))}</div>`:""}</div>`).join(""):`<p class="muted">${t("noCustomerOrders")}</p>`;
+  return `<tr><td>${i+1}</td><td class="customerName">${esc(u.name||"—")}</td><td><span class="customerPhone">${esc(u.phone||"—")}</span></td><td>${esc(u.governorate||"—")}<br>${esc(u.city||"—")}</td><td class="customerAddress">${esc(u.address||"—")}</td><td><details class="customerOrderDetails"><summary>${t("viewOrders").replace("{count}",customerOrders.length)}</summary>${orderDetails}</details></td></tr>`;
+ }).join("")}</tbody></table></div>`:`<div class="customerEmpty">${q?t("noSearchResults"):t("noCustomers")}</div>`;
+}
+const orderStatuses=["pending","preparing","out_for_delivery","completed","cancelled"];
+function renderAdminOrders(activeStatus=window.adminOrderStatus||"pending"){
+ window.adminOrderStatus=activeStatus;
+ const labels={pending:t("orderPending"),preparing:t("orderPreparing"),out_for_delivery:t("orderDelivery"),completed:t("orderCompleted"),cancelled:t("orderCancelled")};
+ document.getElementById("adminOrderTabs").innerHTML=orderStatuses.map(s=>`<button type="button" class="secondary small ${s===activeStatus?"active":""}" onclick="renderAdminOrders('${s}')">${labels[s]} <span class="orderTabCount">(${orders.filter(o=>(o.status||"pending")===s).length})</span></button>`).join("");
+ const filtered=orders.filter(o=>(o.status||"pending")===activeStatus);
+ document.getElementById("adminOrders").innerHTML=filtered.length?filtered.map(o=>`<div class="panel"><b>${t("orderNo")}${o.id}</b><p>${esc(o.name)} · ${esc(o.phone)}<br>${esc(o.governorate||"")} · ${esc(o.city||"")}<br>${esc(o.address)}<br>${(Array.isArray(o.items)?o.items:[]).map(i=>esc(i.product)+" × "+esc(i.qty)).join("<br>")}<br><b>${money(o.subtotal??o.total-(o.shippingFee||0))}</b><br>${t("shipping")}: ${money(o.shippingFee||0)}<br><b>${t("total")}: ${money(o.total)}</b></p><div class="muted">${esc(o.date)}</div><p><span class="orderStatus ${orderStatusClass(o.status)}">${orderStatusLabel(o.status)}</span></p>${o.notes?`<p class="muted">${t("notesPrefix")} ${esc(o.notes)}</p>`:""}${o.status==="cancelled"?`<div class="muted">${t("cancelReasonPrefix")} ${esc(o.cancelReason||t("noReason"))}</div>`:""}${!["completed","cancelled"].includes(o.status)?`<div class="actions"><button class="small" onclick="setOrderStatus(${o.id},'preparing')">${t("statusPreparing")}</button><button class="small" onclick="setOrderStatus(${o.id},'out_for_delivery')">${t("statusDelivery")}</button><button class="small" onclick="markOrderCompleted(${o.id})">${t("markCompleted")}</button><button class="danger small" onclick="cancelOrder(${o.id},'admin')">${t("cancelOrder")}</button></div>`:""}</div>`).join(""):`<div class="empty">${t("noStatusOrders")}</div>`;
+}
+function refreshOrders(){persist();renderAdmin();renderCompletedOrders();}
+function setOrderStatus(id,status){const o=orders.find(x=>x.id===id);if(!o||["completed","cancelled"].includes(o.status))return;o.status=status;refreshOrders();}
+function cancelOrder(id,by){const o=orders.find(x=>x.id===id);if(!o||["completed","cancelled"].includes(o.status)||(by==="customer"&&o.status==="out_for_delivery"))return;const reason=prompt(t("askCancelReason"));if(reason===null)return;if(!reason.trim()){alert(t("reasonRequired"));return;}o.status="cancelled";o.cancelReason=reason.trim();o.cancelledBy=by;refreshOrders();}
+function markOrderCompleted(id){const o=orders.find(x=>x.id===id);if(o&&! ["cancelled"].includes(o.status)){o.status="completed";refreshOrders();}}
+function deleteProduct(id){if(Number(document.getElementById("pId").value)===id)resetProductForm();products=products.filter(p=>p.id!==id);cart=cart.filter(x=>x.id!==id);persist();renderAdmin();renderProducts()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(msg){let n=document.createElement("div");n.className="notice";n.textContent=msg;document.querySelector("main").prepend(n);setTimeout(()=>n.remove(),1800)}
+if(account&&account.phone){
+ const currentPhone=normalizePhone(account.phone);
+ if(!account.customerId)account.customerId="customer_legacy_"+currentPhone;
+ localStorage.setItem("hw_account",JSON.stringify(account));
+ const savedUser=readJSON("hw_user_phone_"+currentPhone,null);
+ if(savedUser){savedUser.customerId=account.customerId;localStorage.setItem("hw_user_phone_"+currentPhone,JSON.stringify(savedUser));}
+ let migrated=false;
+ orders.forEach(o=>{if(!o.customerId&&normalizePhone(o.customerPhone||o.phone)===currentPhone){o.customerId=account.customerId;migrated=true;}});
+ if(migrated)localStorage.setItem("hw_orders",JSON.stringify(orders));
+}
+initTheme();document.getElementById("year").textContent=new Date().getFullYear();fillGovernorates("authGovernorate");fillGovernorates("buyerGovernorate");fillGovernorates("profileGovernorate");updateHeaderAccount();setLang(readJSON("hw_lang","ar"));renderProducts();
+</script></body></html>
